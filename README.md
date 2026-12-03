@@ -4,7 +4,7 @@ Prototype cliquable de Fadju, l'ordonnance numérique sécurisée (Sénégal). A
 
 ## Lancer
 
-Ouvrir **`app.html`** dans un navigateur (double-clic, aucun serveur nécessaire).
+Ouvrir **`index.html`** dans un navigateur (double-clic, aucun serveur nécessaire).
 Le dock en bas de l'écran permet de passer d'un espace à l'autre (touches 1 à 6) :
 
 | Espace | Contenu |
@@ -22,8 +22,6 @@ La mascotte Fadjou sert d'assistant de pré-consultation : le patient décrit se
 
 ## Fichiers
 
-- `app.html` — le prototype (point d'entrée)
+- `index.html` — le prototype (point d'entrée)
 - `assets/css/fadju.css`, `assets/js/fadju.js` — styles et logique de démonstration
-- `mascotte.html` — planche de la mascotte Fadjou
-- `index.html` — autre maquette, conservée à part
-- `_archive/` — versions précédentes
+- `assets/*.png` — logos
