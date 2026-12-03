@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fadju — L'ordonnance qui ne se perd plus</title>
+  <link rel="icon" type="image/png" href="assets/logo_mark.png">
+
+  <!-- Typographies : Cabinet Grotesk (titres) + Satoshi (texte) — Fontshare -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Reenie+Beanie&display=swap" rel="stylesheet">
+
+  <!-- Icônes : Phosphor (duotone / bold) -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+  <link rel="stylesheet" href="assets/css/fadju.css?v=3">
+</head>
+<body>
+
+<!-- ================= SPRITE SVG : formes du logo ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="80 50 760 720">
+      <polygon points="300,100 815,493 205,740" fill="none" stroke="#E5322D" stroke-width="26" stroke-linejoin="round"/>
+      <polygon points="440,118 145,628 735,628" fill="#7AC943" stroke="#7AC943" stroke-width="90" stroke-linejoin="round"/>
+      <rect x="396" y="344" width="88" height="224" rx="14" fill="#fff"/>
+      <rect x="328" y="412" width="224" height="88" rx="14" fill="#fff"/>
+      <path d="M440 376c-14 20-22 36-22 50 0 12 8 22 22 34 14-12 22-22 22-34 0-14-8-30-22-50z" fill="#7AC943"/>
+    </symbol>
+    <symbol id="tri-solid" viewBox="0 0 200 180">
+      <polygon points="100,22 22,158 178,158" stroke-width="30" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="tri-line" viewBox="0 0 200 200">
+      <polygon points="60,18 186,112 34,176" fill="none" stroke-width="inherit" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ======================================================================
+     1. VITRINE (LANDING)
+     ====================================================================== -->
+<div class="view is-active" id="view-landing" data-view="landing">
+
+  <header class="l-nav" id="lnav">
+    <div class="wrap">
+      <a class="logo" href="#top"><img src="assets/logo_full_dark.png" alt="Fadju"></a>
+      <ul>
+        <li><a href="#comment">Comment ça marche</a></li>
+        <li><a href="#ici">Pensé pour ici</a></li>
+        <li><a href="#pourqui">Pour qui</a></li>
+      </ul>
+      <div class="actions">
+        <button class="btn btn-ghost btn-sm" data-go="auth" data-auth-mode="login">Se connecter</button>
+        <button class="btn btn-primary btn-sm" data-go="auth">Créer un compte</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <svg class="tri spin-slow" style="width:260px; left:-90px; top:120px; opacity:.18"><use href="#tri-solid" fill="#7AC943" stroke="#7AC943"/></svg>
+    <svg class="tri spin-rev" style="width:180px; right:42%; bottom:-30px; opacity:.5"><use href="#tri-line" stroke="#E5322D"/></svg>
+
+    <div class="wrap">
+      <div>
+        <div class="hero-tag rv"><span class="new">NOUVEAU</span> L'ordonnance numérique du Sénégal</div>
+        <h1 class="rv rv-d1">Votre ordonnance,<br><span class="rotator" id="rotator"><span class="word">lisible.</span><svg class="underline-scribble" viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M3 10 C 60 2, 120 2, 160 7 S 260 12, 297 4"/></svg></span></h1>
+        <p class="lead rv rv-d2">Du médecin à la pharmacie, en un scan. Sans papier, sans erreur.</p>
+        <div class="ctas rv rv-d3">
+          <button class="btn btn-primary btn-lg" data-go="auth">Créer mon compte <i class="ph-bold ph-arrow-right"></i></button>
+          <a class="btn btn-ghost btn-lg" href="#comment"><i class="ph-fill ph-play-circle"></i> Voir comment</a>
+        </div>
+        <div class="proof rv rv-d3">
+          <div class="avatars">
+            <span style="background:#3FA535">AB</span><span style="background:#E5322D">MD</span><span style="background:#0F1F14">FS</span><span style="background:#E89B0C">NK</span>
+          </div>
+          <small><b>Médecins, pharmaciens et familles</b><br>de Dakar co-construisent Fadju</small>
+        </div>
+      </div>
+
+      <!-- Scène animée -->
+      <div class="hero-stage rv rv-d2">
+        <div class="blob"></div>
+        <svg class="tri spin-slow" style="width:560px; opacity:.9"><use href="#tri-line" stroke="#E5322D" style="stroke-width:3"/></svg>
+
+        <!-- Capsules -->
+        <svg class="capsule floaty" style="left:4%; top:12%; width:86px" viewBox="0 0 100 44"><rect x="2" y="2" width="96" height="40" rx="20" fill="#fff"/><path d="M50 2h28a20 20 0 0 1 0 40H50z" fill="#E5322D"/><rect x="2" y="2" width="96" height="40" rx="20" fill="none" stroke="rgba(0,0,0,.06)"/></svg>
+        <svg class="capsule floaty-2" style="right:2%; bottom:18%; width:70px; transform:rotate(-30deg)" viewBox="0 0 100 44"><rect x="2" y="2" width="96" height="40" rx="20" fill="#fff"/><path d="M50 2h28a20 20 0 0 1 0 40H50z" fill="#3FA535"/></svg>
+        <svg class="capsule floaty-3" style="right:12%; top:6%; width:44px" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#fff"/><path d="M8 22h28" stroke="#d9e2d5" stroke-width="3" stroke-linecap="round"/></svg>
+
+        <div class="phone" id="heroPhone">
+          <div class="screen">
+            <!-- Scène 1 : notification -->
+            <div class="scene sc-lock on" data-scene="0">
+              <div class="p-status" style="color:#fff"><span>9:41</span><span class="r"><i class="ph-fill ph-cell-signal-high"></i><i class="ph-fill ph-battery-high"></i></span></div>
+              <svg class="wall-tri"><use href="#mark"/></svg>
+              <div class="time">9:41</div>
+              <div class="date">lundi 9 novembre</div>
+              <div class="notif">
+                <div class="app"><img src="assets/logo_mark.png" alt=""></div>
+                <div><b>Fadju <small>maintenant</small></b><p>Dr Diallo vous a envoyé une ordonnance. Touchez pour l'ouvrir.</p></div>
+              </div>
+              <div class="notif">
+                <div class="app wa"><i class="ph-fill ph-chat-circle-dots"></i></div>
+                <div><b>Message <small>maintenant</small></b><p>Votre ordonnance FDJ-78K2 est prête : fadju.sn/o/78K2…</p></div>
+              </div>
+            </div>
+            <!-- Scène 2 : ordonnance -->
+            <div class="scene sc-rx" data-scene="1">
+              <div class="p-status"><span>9:41</span><span class="r"><i class="ph-fill ph-cell-signal-high"></i><i class="ph-fill ph-battery-high"></i></span></div>
+              <div class="app-bar"><img src="assets/logo_full_dark.png" alt=""><span class="chip chip-green"><span class="pip"></span>Active</span></div>
+              <div>
+                <div class="rx-hero"><div class="who">Dr Mamadou Diallo · Généraliste</div><h5>Ordonnance du 9 nov.</h5><span class="chip" style="background:rgba(255,255,255,.12); color:#fff">3 médicaments</span></div>
+                <div class="rx-line"><div class="pill-ico" style="background:#FDECEB; color:#E5322D"><i class="ph-duotone ph-pill"></i></div><div><b>Amoxicilline 1 g</b><small>Matin · Soir · 6 jours</small><div class="dose-dots"><i class="ph-fill ph-sun on"></i><i class="ph-fill ph-sun-horizon"></i><i class="ph-fill ph-moon on"></i></div></div><span class="qty">2 boîtes</span></div>
+                <div class="rx-line"><div class="pill-ico" style="background:#EEF7E8; color:#3FA535"><i class="ph-duotone ph-drop"></i></div><div><b>Paracétamol 1 g</b><small>Si fièvre · max 3/jour</small></div><span class="qty">1 boîte</span></div>
+                <div class="rx-line"><div class="pill-ico" style="background:#FEF4DF; color:#E89B0C"><i class="ph-duotone ph-flask"></i></div><div><b>Sirop Carbocistéine</b><small>1 c. à soupe · 5 jours</small></div><span class="qty">1 flacon</span></div>
+              </div>
+            </div>
+            <!-- Scène 3 : QR -->
+            <div class="scene sc-qr" data-scene="2">
+              <div class="p-status"><span>9:41</span><span class="r"><i class="ph-fill ph-cell-signal-high"></i><i class="ph-fill ph-battery-high"></i></span></div>
+              <h6>Mon pass ordonnance</h6>
+              <div class="sub">Présentez-le au comptoir</div>
+              <div class="qr-box"><div class="qr-slot" data-seed="78"></div><div class="qr-logo"><img src="assets/logo_mark.png" alt=""></div><div class="laser"></div></div>
+              <div class="code-pill">FDJ-78K2-9M4Q</div>
+              <div class="bright"><i class="ph-fill ph-sun"></i> Luminosité maximale activée</div>
+            </div>
+            <!-- Scène 4 : délivré -->
+            <div class="scene sc-done" data-scene="3">
+              <div class="p-status"><span>9:52</span><span class="r"><i class="ph-fill ph-cell-signal-high"></i><i class="ph-fill ph-battery-high"></i></span></div>
+              <svg class="check-anim" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l13 13 27-29"/></svg>
+              <h6>Délivré !</h6>
+              <div class="sub">Pharmacie de la Nation · 9h52</div>
+              <div class="boxes"><div class="box3d full"><i class="ph-fill ph-package"></i></div><div class="box3d full"><i class="ph-fill ph-package"></i></div><div class="box3d"><i class="ph-duotone ph-package"></i></div></div>
+              <small style="color:var(--muted)">Il vous reste <b style="color:var(--text)">1 boîte</b> à retirer</small>
+              <div class="done-meta"><i class="ph-duotone ph-swap"></i><div><b>Générique délivré</b><br><span style="color:var(--muted)">Même molécule, même dosage</span></div></div>
+            </div>
+            <div class="scene-dots" id="sceneDots"><span class="on"></span><span></span><span></span><span></span></div>
+          </div>
+        </div>
+
+        <div class="float-card floaty-2" style="left:-2%; top:44%">
+          <div class="ic" style="background:var(--mint); color:var(--green)"><i class="ph-duotone ph-seal-check"></i></div>
+          <div><b>Vérifiée</b><small>en 0,8 seconde</small></div>
+        </div>
+        <div class="float-card floaty hide-sm" style="right:-4%; top:26%">
+          <div class="ic" style="background:var(--ink); color:var(--lime)"><i class="ph-duotone ph-wifi-slash"></i></div>
+          <div><b>Hors-ligne ?</b><small>Ça marche quand même</small></div>
+        </div>
+        <div class="float-card floaty-3 hide-sm" style="left:8%; bottom:6%">
+          <div class="ic" style="background:var(--red-soft); color:var(--red)"><i class="ph-duotone ph-shield-check"></i></div>
+          <div><b>Infalsifiable</b><small>1 ordonnance = 1 délivrance</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track" id="marquee">
+      <div class="marquee-item"><i class="ph-duotone ph-stethoscope"></i>Prescription en 60 s<span class="sep"></span></div>
+      <div class="marquee-item"><i class="ph-duotone ph-qr-code"></i>Pass QR sécurisé<span class="sep"></span></div>
+      <div class="marquee-item"><i class="ph-duotone ph-chat-circle-dots"></i>Reçue par SMS & WhatsApp<span class="sep"></span></div>
+      <div class="marquee-item"><i class="ph-duotone ph-wifi-slash"></i>Fonctionne hors-ligne<span class="sep"></span></div>
+      <div class="marquee-item"><i class="ph-duotone ph-users-three"></i>Compte famille<span class="sep"></span></div>
+      <div class="marquee-item"><i class="ph-duotone ph-shield-check"></i>Conforme CDP Sénégal<span class="sep"></span></div>
+    </div>
+  </div>
+
+  <!-- AVANT / APRÈS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kicker red"><i class="ph-bold ph-hand-swipe-right"></i> Faites glisser</span>
+        <h2>Fini de <span class="hl-red">deviner.</span></h2>
+      </div>
+      <div class="ba rv" id="ba">
+        <div class="ba-layer ba-before">
+          <span class="ba-label">Avant</span>
+          <div class="paper-rx">
+            <div class="doc">Dr M. D.</div>
+            <div class="scrawl"><span>Amxcl 1g 2×j</span><span>Prctml 1g ttt</span><span>Crbcst 5j ss</span></div>
+            <div class="sig">Md~</div>
+          </div>
+          <div class="qmark" style="left:24%; top:28%">?</div>
+          <div class="qmark" style="left:62%; top:60%; animation-delay:-1s">?</div>
+        </div>
+        <div class="ba-layer ba-after" id="baAfter">
+          <span class="ba-label">Avec Fadju</span>
+          <div class="digital-rx">
+            <div class="top"><img src="assets/logo_full_dark.png" alt=""><span class="chip chip-green"><i class="ph-fill ph-seal-check"></i>Signée</span></div>
+            <div class="rx-line" style="opacity:1; transform:none"><div class="pill-ico" style="background:#FDECEB; color:#E5322D"><i class="ph-duotone ph-pill"></i></div><div><b>Amoxicilline 1 g</b><small>1 comprimé matin et soir · 6 jours</small></div><span class="qty">2 boîtes</span></div>
+            <div class="rx-line" style="opacity:1; transform:none"><div class="pill-ico" style="background:#EEF7E8; color:#3FA535"><i class="ph-duotone ph-drop"></i></div><div><b>Paracétamol 1 g</b><small>Si fièvre · 3 fois max par jour</small></div><span class="qty">1 boîte</span></div>
+            <div class="rx-line" style="opacity:1; transform:none"><div class="pill-ico" style="background:#FEF4DF; color:#E89B0C"><i class="ph-duotone ph-flask"></i></div><div><b>Carbocistéine sirop</b><small>1 cuillère à soupe · 5 jours</small></div><span class="qty">1 flacon</span></div>
+          </div>
+        </div>
+        <div class="ba-handle" id="baHandle"><div class="knob"><i class="ph-bold ph-arrows-left-right"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section class="sec" id="comment" style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kicker"><i class="ph-bold ph-path"></i> Comment ça marche</span>
+        <h2>3 acteurs. <span class="hl">1 seul fil.</span></h2>
+      </div>
+      <div class="journey rv" id="journey">
+        <svg class="journey-path" viewBox="0 0 1000 120" preserveAspectRatio="none">
+          <path class="track" d="M40 60 C 220 -20, 300 140, 500 60 S 780 -20, 960 60"/>
+          <path class="flow" id="flowPath" d="M40 60 C 220 -20, 300 140, 500 60 S 780 -20, 960 60"/>
+          <circle r="9" fill="#E5322D"><animateMotion dur="4.5s" repeatCount="indefinite" path="M40 60 C 220 -20, 300 140, 500 60 S 780 -20, 960 60"/></circle>
+        </svg>
+
+        <div class="j-node">
+          <div class="j-illu"><span class="j-num">01</span>
+            <svg viewBox="0 0 160 160">
+              <rect x="22" y="38" width="116" height="78" rx="10" fill="#0F1F14"/>
+              <rect x="30" y="46" width="100" height="62" rx="5" fill="#fff"/>
+              <rect x="38" y="54" width="36" height="6" rx="3" fill="#3FA535"/>
+              <rect x="38" y="66" width="70" height="5" rx="2.5" fill="#E3E9DF"/>
+              <rect x="38" y="76" width="56" height="5" rx="2.5" fill="#E3E9DF"/>
+              <rect x="38" y="86" width="62" height="5" rx="2.5" fill="#E3E9DF"/>
+              <circle cx="116" cy="94" r="8" fill="#7AC943"/><path d="M112 94l3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M12 120h136l-8 10H20z" fill="#26402D"/>
+              <path d="M128 24c10 0 16 8 16 18v18" stroke="#E5322D" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle cx="144" cy="66" r="8" fill="#E5322D"/><circle cx="144" cy="66" r="3" fill="#fff"/>
+            </svg>
+          </div>
+          <h3>Le médecin prescrit</h3>
+          <span class="time"><i class="ph-bold ph-timer"></i> 60 secondes</span>
+        </div>
+
+        <div class="j-node">
+          <div class="j-illu"><span class="j-num">02</span>
+            <svg viewBox="0 0 160 160">
+              <rect x="48" y="18" width="64" height="124" rx="14" fill="#0F1F14"/>
+              <rect x="53" y="28" width="54" height="104" rx="9" fill="#fff"/>
+              <g fill="#0F1F14">
+                <rect x="62" y="44" width="14" height="14" rx="3"/><rect x="84" y="44" width="14" height="14" rx="3"/><rect x="62" y="66" width="14" height="14" rx="3"/>
+                <rect x="86" y="68" width="4" height="4"/><rect x="92" y="74" width="6" height="6"/><rect x="84" y="78" width="4" height="4"/>
+              </g>
+              <g fill="#fff"><rect x="66" y="48" width="6" height="6" rx="1"/><rect x="88" y="48" width="6" height="6" rx="1"/><rect x="66" y="70" width="6" height="6" rx="1"/></g>
+              <rect x="62" y="92" width="36" height="7" rx="3.5" fill="#3FA535"/>
+              <rect x="66" y="106" width="28" height="5" rx="2.5" fill="#E3E9DF"/>
+              <path d="M112 34h30a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-14l-10 8v-8h-6z" fill="#7AC943"/>
+              <circle cx="122" cy="50" r="2.6" fill="#fff"/><circle cx="131" cy="50" r="2.6" fill="#fff"/><circle cx="140" cy="50" r="2.6" fill="#fff"/>
+            </svg>
+          </div>
+          <h3>Le patient reçoit</h3>
+          <span class="time"><i class="ph-bold ph-lightning"></i> Instantané</span>
+        </div>
+
+        <div class="j-node">
+          <div class="j-illu"><span class="j-num">03</span>
+            <svg viewBox="0 0 160 160">
+              <rect x="20" y="58" width="120" height="78" rx="6" fill="#fff" stroke="#0F1F14" stroke-width="5"/>
+              <path d="M14 44h132l-6 22H20z" fill="#3FA535"/>
+              <g fill="#fff"><path d="M36 44h14l-2 22H34z"/><path d="M64 44h14v22H64z" /><path d="M92 44h14l2 22H94z"/><path d="M120 44h14l4 22h-16z"/></g>
+              <rect x="30" y="80" width="40" height="56" rx="4" fill="#E3E9DF"/>
+              <rect x="82" y="78" width="46" height="34" rx="4" fill="#EEF7E8"/>
+              <g transform="translate(80 16)"><rect x="-8" y="0" width="16" height="40" rx="3" fill="#E5322D"/><rect x="-20" y="12" width="40" height="16" rx="3" fill="#E5322D"/></g>
+              <path d="M90 95h30" stroke="#7AC943" stroke-width="3" stroke-linecap="round"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></path>
+            </svg>
+          </div>
+          <h3>Le pharmacien scanne</h3>
+          <span class="time"><i class="ph-bold ph-scan"></i> 1 seconde</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO -->
+  <section class="sec" id="ici">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kicker"><i class="ph-bold ph-map-pin"></i> Pensé pour le Sénégal</span>
+        <h2>La vraie vie, <span class="hl">prévue.</span></h2>
+      </div>
+      <div class="bento">
+        <div class="tile dark t-a rv">
+          <div class="offline-log">
+            <div><b>✓</b> signature locale vérifiée</div>
+            <div><b>✓</b> ordonnance non rejouée</div>
+            <div><b>↻</b> synchro en attente (3)</div>
+          </div>
+          <div class="art" style="height:72%">
+            <div class="signal"><span></span><span></span><span></span><span></span></div>
+            <div class="offline-shield"><i class="ph-fill ph-shield-check"></i></div>
+          </div>
+          <h3>Coupure ?<br>Ça vérifie quand même.</h3>
+          <p>Mode hors-ligne pour les officines.</p>
+        </div>
+        <div class="tile mint t-b rv rv-d1">
+          <div class="art" style="justify-content:end; padding-right:30px; place-items:center end">
+            <div class="frac"><div class="bx f1"><b>1</b></div><div class="bx f2"><b>2</b></div><div class="bx f3"><b>3</b></div></div>
+          </div>
+          <h3>1 boîte aujourd'hui,<br>le reste plus tard.</h3>
+        </div>
+        <div class="tile t-c rv rv-d2">
+          <div class="art" style="place-items:center end; padding-right:30px">
+            <div class="fam">
+              <div class="av" style="background:#3FA535"><i class="ph-duotone ph-user"></i></div>
+              <div class="av" style="background:#E89B0C; width:60px; height:60px; font-size:28px"><i class="ph-duotone ph-baby"></i></div>
+              <div class="av" style="background:#0F1F14"><i class="ph-duotone ph-person-simple-walk"></i></div>
+              <div class="add"><i class="ph-bold ph-plus"></i></div>
+            </div>
+          </div>
+          <h3>Toute la famille,<br>un seul numéro.</h3>
+        </div>
+        <div class="tile green t-d rv">
+          <div class="art"><div class="swap">
+            <div class="pill"><span style="background:#fff"></span><span style="background:#E5322D"></span></div>
+            <i class="ph-bold ph-arrow-right arrow"></i>
+            <div class="pill"><span style="background:#fff"></span><span style="background:#0F1F14"></span></div>
+          </div></div>
+          <h3>Rupture ?<br>Générique tracé.</h3>
+        </div>
+        <div class="tile mint t-e rv rv-d1">
+          <div class="art"><div class="chat">
+            <div class="bubble">Votre ordonnance est prête</div>
+            <div class="bubble">fadju.sn/o/78K2</div>
+            <div class="bubble me">Merci !</div>
+          </div></div>
+          <h3>SMS ou WhatsApp.</h3>
+        </div>
+        <div class="tile t-f rv rv-d2">
+          <div class="art"><div class="fraud"><div class="q copy"><div class="qr-slot" data-seed="12"></div></div><div class="q"><div class="qr-slot" data-seed="31"></div></div><div class="x"><i class="ph-bold ph-x"></i></div></div></div>
+          <h3>Photocopie ? Refusée.</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="sec stats" id="stats">
+    <svg class="tri spin-slow" style="width:500px; right:-160px; top:-120px; opacity:.07"><use href="#tri-solid" fill="#7AC943" stroke="#7AC943"/></svg>
+    <div class="wrap">
+      <div class="rv">
+        <div class="people" id="people"></div>
+      </div>
+      <div class="rv rv-d1">
+        <span class="kicker dark"><i class="ph-bold ph-warning"></i> Le constat</span>
+        <div class="big-num"><span class="count" data-to="1">0</span><span style="color:rgba(255,255,255,.3)">/</span><span class="count" data-to="20">0</span></div>
+        <p style="font-size:20px; color:rgba(255,255,255,.75); margin-top:10px; max-width:420px">patients subit une erreur de médicament évitable.</p>
+        <div class="stat-row">
+          <div><div class="n"><span class="count" data-to="80">0</span>%</div><small>des erreurs naissent à la prescription</small></div>
+          <div><div class="n">×<span class="count" data-to="2">0</span></div><small>plus d'impact dans nos pays</small></div>
+          <div><div class="n"><span class="count" data-to="42">0</span> Md$</div><small>de coûts évitables par an</small></div>
+        </div>
+        <div class="source">Source : OMS, Global burden of preventable medication-related harm (2024)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POUR QUI -->
+  <section class="sec" id="pourqui">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="kicker"><i class="ph-bold ph-hand-waving"></i> Pour qui ?</span>
+        <h2>Vous êtes…</h2>
+      </div>
+      <div class="roles">
+        <div class="role r1 rv" data-go="auth" data-role="patient">
+          <svg class="deco"><use href="#tri-solid" fill="#fff" stroke="#fff"/></svg>
+          <div class="big-ico"><i class="ph-duotone ph-heart"></i></div>
+          <h3>Patient</h3>
+          <ul><li><i class="ph-bold ph-check"></i>Ordonnances toujours sur vous</li><li><i class="ph-bold ph-check"></i>Toute la famille</li><li><i class="ph-bold ph-check"></i>Rappels de prise</li></ul>
+          <span class="go">Créer mon compte <span><i class="ph-bold ph-arrow-right"></i></span></span>
+        </div>
+        <div class="role r2 rv rv-d1" data-go="auth" data-role="doctor">
+          <svg class="deco"><use href="#tri-line" stroke="#7AC943"/></svg>
+          <div class="big-ico"><i class="ph-duotone ph-stethoscope"></i></div>
+          <h3>Médecin</h3>
+          <ul><li><i class="ph-bold ph-check"></i>Prescription en DCI</li><li><i class="ph-bold ph-check"></i>Alertes allergies</li><li><i class="ph-bold ph-check"></i>Suivi des retraits</li></ul>
+          <span class="go">Rejoindre <span><i class="ph-bold ph-arrow-right"></i></span></span>
+        </div>
+        <div class="role r3 rv rv-d2" data-go="auth" data-role="pharmacist">
+          <svg class="deco"><use href="#tri-solid" fill="#fff" stroke="#fff"/></svg>
+          <div class="big-ico"><i class="ph-duotone ph-storefront"></i></div>
+          <h3>Pharmacien</h3>
+          <ul><li><i class="ph-bold ph-check"></i>Scan en 1 seconde</li><li><i class="ph-bold ph-check"></i>Délivrance partielle</li><li><i class="ph-bold ph-check"></i>Mode hors-ligne</li></ul>
+          <span class="go">Équiper mon officine <span><i class="ph-bold ph-arrow-right"></i></span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="sec" style="padding-top:20px">
+    <div class="wrap">
+      <div class="cta-final rv">
+        <svg class="tris spin-slow" viewBox="0 0 760 720"><use href="#mark"/></svg>
+        <div style="position:relative; z-index:2">
+          <h2>Prêt en<br>30 secondes.</h2>
+          <p>Votre numéro suffit. Pas de mot de passe.</p>
+          <form class="cta-form" id="ctaForm">
+            <span class="pref">🇸🇳 +221</span>
+            <input type="tel" placeholder="77 000 00 00" id="ctaPhone" inputmode="tel">
+            <button class="btn btn-dark" type="submit">Commencer <i class="ph-bold ph-arrow-right"></i></button>
+          </form>
+          <div class="store-row">
+            <div class="store"><i class="ph-duotone ph-device-mobile"></i><div><small>Aucun téléchargement</small><b>Ouvrir dans le navigateur</b></div></div>
+            <div class="store"><i class="ph-fill ph-whatsapp-logo"></i><div><small>Lien sécurisé</small><b>WhatsApp</b></div></div>
+            <div class="store" style="background:rgba(255,255,255,.18)"><i class="ph-duotone ph-chat-text"></i><div><small>Même sans smartphone</small><b>SMS</b></div></div>
+          </div>
+        </div>
+        <div class="cta-masc" id="ctaMasc"><div class="say">C'est parti ?<small>Je m'occupe de vos ordonnances.</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="l-foot">
+    <div class="wrap">
+      <img src="assets/logo_full_dark.png" alt="Fadju">
+      <nav><a href="#">Confidentialité</a><a href="#">Conformité CDP</a><a href="#">Professionnels</a><a href="#">Contact</a></nav>
+      <small>© 2026 Fadju · Dakar, Sénégal</small>
+    </div>
+  </footer>
+</div>
+
+<!-- ======================================================================
+     2. INSCRIPTION / CONNEXION
+     ====================================================================== -->
+<div class="view" id="view-auth" data-view="auth">
+  <div class="auth">
+    <aside class="auth-side">
+      <img class="logo" src="assets/logo_full_light.png" alt="Fadju">
+      <svg class="tri spin-slow" style="width:620px; right:-200px; top:80px; opacity:.12"><use href="#tri-solid" fill="#7AC943" stroke="#7AC943"/></svg>
+      <svg class="tri spin-rev" style="width:420px; left:-140px; bottom:-60px; opacity:.4"><use href="#tri-line" stroke="#E5322D"/></svg>
+      <div class="art">
+        <div class="stack-card floaty" style="transform:rotate(-6deg); left:6%; top:40px">
+          <div style="display:flex; gap:10px; align-items:center">
+            <div class="pill-ico" style="background:var(--mint); color:var(--green)"><i class="ph-duotone ph-file-text"></i></div>
+            <div><b style="font-size:14px">Ordonnance reçue</b><br><small style="color:var(--muted)">Dr Diallo · à l'instant</small></div>
+          </div>
+        </div>
+        <div class="stack-card floaty-2" style="right:4%; top:160px; width:220px; text-align:center">
+          <div class="qr-slot" data-seed="44" style="width:120px; margin:4px auto 8px"></div>
+          <span class="code-pill" style="font-size:12px">FDJ-44K9-2P8M</span>
+        </div>
+        <div class="stack-card floaty-3" style="left:14%; bottom:10px; width:240px; background:var(--green); color:#fff">
+          <div style="display:flex; gap:10px; align-items:center"><i class="ph-fill ph-check-circle" style="font-size:30px"></i><div><b>Délivré</b><br><small style="opacity:.8">Pharmacie de la Nation</small></div></div>
+        </div>
+      </div>
+      <div>
+        <h2>Votre santé,<br>sans papier.</h2>
+        <p class="quote">Un numéro de téléphone, un code reçu par SMS. C'est tout.</p>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-top">
+        <button class="btn btn-ghost btn-sm" data-go="landing"><i class="ph-bold ph-arrow-left"></i> Retour</button>
+        <span style="font-size:14px; color:var(--muted)" id="authSwitch">Déjà inscrit ? <a style="color:var(--green); font-weight:700; cursor:pointer" data-auth-mode="login">Se connecter</a></span>
+      </div>
+      <div class="auth-form">
+        <div class="steps-bar" id="stepsBar"><span></span><span></span><span></span><span></span></div>
+
+        <!-- Étape 0 : profil -->
+        <div class="step on" data-step="0">
+          <h1>Bienvenue sur Fadju</h1>
+          <p class="sub">Qui êtes-vous ?</p>
+          <div class="role-pick" id="rolePick">
+            <button class="role-opt on" data-role="patient"><span class="ri" style="background:var(--mint); color:var(--green)"><i class="ph-duotone ph-heart"></i></span><span><b>Patient</b><small>Pour moi et ma famille</small></span><span class="radio"><i class="ph-bold ph-check"></i></span></button>
+            <button class="role-opt" data-role="doctor"><span class="ri" style="background:#E7EBE6; color:var(--ink)"><i class="ph-duotone ph-stethoscope"></i></span><span><b>Médecin</b><small>Inscrit à l'Ordre (ONMS)</small></span><span class="radio"><i class="ph-bold ph-check"></i></span></button>
+            <button class="role-opt" data-role="pharmacist"><span class="ri" style="background:var(--red-soft); color:var(--red)"><i class="ph-duotone ph-storefront"></i></span><span><b>Pharmacien</b><small>Officine agréée (ONPS)</small></span><span class="radio"><i class="ph-bold ph-check"></i></span></button>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" style="margin-top:28px" data-next>Continuer <i class="ph-bold ph-arrow-right"></i></button>
+        </div>
+
+        <!-- Étape 1 : téléphone -->
+        <div class="step" data-step="1">
+          <div class="seg-login" id="loginKind"><button class="on" data-lk="patient">Patient</button><button data-lk="pro">Professionnel de santé</button></div>
+          <h1 id="phoneTitle">Votre numéro</h1>
+          <p class="sub">On vous envoie un code. Pas de mot de passe à retenir.</p>
+          <div class="field">
+            <label>Numéro de téléphone</label>
+            <div class="input-group"><span class="addon">🇸🇳 +221</span><input type="tel" id="authPhone" placeholder="77 000 00 00" value="77 543 21 09" inputmode="tel"></div>
+          </div>
+          <div class="channel" id="channel">
+            <button class="on" data-ch="SMS"><i class="ph-duotone ph-chat-text"></i>Par SMS</button>
+            <button data-ch="WhatsApp"><i class="ph-duotone ph-whatsapp-logo"></i>Par WhatsApp</button>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" style="margin-top:28px" data-next>Recevoir le code <i class="ph-bold ph-paper-plane-tilt"></i></button>
+          <button class="btn btn-ghost btn-block" style="margin-top:10px; border:0" data-prev>Retour</button>
+        </div>
+
+        <!-- Étape 2 : OTP -->
+        <div class="step" data-step="2">
+          <h1>Entrez le code</h1>
+          <p class="sub">Envoyé au <b id="otpPhone">+221 77 543 21 09</b> par <span id="otpCh">SMS</span>.</p>
+          <div class="otp" id="otp">
+            <input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric">
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; font-size:14px">
+            <span style="color:var(--muted)">Renvoyer dans <b id="otpTimer">0:45</b></span>
+            <button class="chip chip-green" id="otpDemo" style="cursor:pointer"><i class="ph-bold ph-magic-wand"></i>Remplir (démo)</button>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" style="margin-top:28px" data-next id="otpNext" disabled>Vérifier</button>
+          <button class="btn btn-ghost btn-block" style="margin-top:10px; border:0" data-prev>Modifier le numéro</button>
+        </div>
+
+        <!-- Étape 3 : profil (rempli par JS selon rôle) -->
+        <div class="step" data-step="3" id="stepProfile"></div>
+
+        <!-- Étape 4 : succès -->
+        <div class="step" data-step="4" id="stepDone" style="text-align:center"></div>
+
+        <!-- Parcours professionnel (médecin / pharmacien) -->
+        <div class="step" data-step="10" id="proFlow"></div>
+        <!-- Connexion professionnelle : identifiant + code PIN -->
+        <div class="step" data-step="11" id="proLogin"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ======================================================================
+     3. APP PATIENT
+     ====================================================================== -->
+<div class="view" id="view-patient" data-view="patient">
+  <div class="pt-stage">
+    <svg class="bg-tri spin-slow"><use href="#tri-line" stroke="#7AC943" style="stroke-width:2"/></svg>
+    <div class="pt-menu" id="ptMenu">
+      <div class="eyebrow">Écrans de l'app</div>
+    </div>
+    <div class="phone big">
+      <div class="screen" id="paScreen">
+        <div class="pa-status"><span>9:41</span><span style="display:flex; gap:5px"><i class="ph-fill ph-cell-signal-high"></i><i class="ph-fill ph-wifi-high"></i><i class="ph-fill ph-battery-high"></i></span></div>
+        <div class="pa-body" id="paBody"></div>
+        <div class="pa-tabs" id="paTabs">
+          <button data-pa="home"><i class="ph-duotone ph-house"></i>Accueil</button>
+          <button data-pa="list"><i class="ph-duotone ph-files"></i>Ordonnances</button>
+          <button data-pa="qr" aria-label="Mon pass"><span class="qr-fab"><i class="ph-bold ph-qr-code"></i></span></button>
+          <button data-pa="map"><i class="ph-duotone ph-map-pin-area"></i>Pharmacies</button>
+          <button data-pa="profile"><i class="ph-duotone ph-user-circle"></i>Profil</button>
+        </div>
+      </div>
+    </div>
+    <div class="pt-notes" id="ptNotes"></div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     4. ESPACE MÉDECIN
+     ====================================================================== -->
+<div class="view" id="view-doctor" data-view="doctor">
+  <div class="shell">
+    <aside class="side">
+      <div class="logo"><img src="assets/logo_full_dark.png" alt="Fadju"></div>
+      <span class="space-tag"><i class="ph-bold ph-stethoscope"></i> Espace médecin</span>
+      <nav id="docNav">
+        <button data-page="dash" class="on"><i class="ph-duotone ph-squares-four"></i>Tableau de bord</button>
+        <button data-page="agenda"><i class="ph-duotone ph-calendar-check"></i>Rendez-vous<span class="nav-badge" id="agBadge" style="display:none"></span></button>
+        <button data-page="new"><i class="ph-duotone ph-note-pencil"></i>Nouvelle ordonnance</button>
+        <button data-page="history"><i class="ph-duotone ph-files"></i>Mes ordonnances</button>
+        <button data-page="patients"><i class="ph-duotone ph-users"></i>Mes patients</button>
+        <button data-page="account"><i class="ph-duotone ph-user-circle-gear"></i>Mon compte</button>
+      </nav>
+      <div class="side-foot">
+        <div class="promo"><b>Astuce</b><small>Tapez « amox » et Entrée : la ligne est créée.</small></div>
+        <div class="me"><div class="av" style="background:var(--ink)">MD</div><div><b>Dr Mamadou Diallo</b><small><i class="ph-fill ph-seal-check"></i>ONMS n° 4412</small></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <label class="searchbox"><i class="ph-bold ph-magnifying-glass"></i><input placeholder="Patient, téléphone, ordonnance…"><kbd>Ctrl K</kbd></label>
+        <div class="tb-r">
+          <button class="icon-btn" id="docBell" title="Notifications"><i class="ph-duotone ph-bell"></i><span class="dot-badge" style="display:none"></span></button>
+          <button class="btn btn-primary btn-sm" data-doc-page="new"><i class="ph-bold ph-plus"></i>Ordonnance</button>
+        </div>
+      </div>
+      <div id="docPage"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ======================================================================
+     5. ESPACE PHARMACIE
+     ====================================================================== -->
+<div class="view" id="view-pharmacy" data-view="pharmacy">
+  <div class="shell">
+    <aside class="side">
+      <div class="logo"><img src="assets/logo_full_dark.png" alt="Fadju"></div>
+      <span class="space-tag" style="background:var(--red-soft); color:var(--red-600)"><i class="ph-bold ph-storefront"></i> Espace officine</span>
+      <nav id="phNav">
+        <button data-page="counter" class="on"><i class="ph-duotone ph-scan"></i>Comptoir</button>
+        <button data-page="disp"><i class="ph-duotone ph-receipt"></i>Délivrances</button>
+        <button data-page="pending"><i class="ph-duotone ph-hourglass-medium"></i>Soldes en attente<span class="count" id="phSoldCount"></span></button>
+        <button data-page="sync"><i class="ph-duotone ph-arrows-clockwise"></i>Synchronisation<span class="count" id="phSyncCount" style="display:none"></span></button>
+        <button data-page="team"><i class="ph-duotone ph-users-three"></i>Équipe</button>
+      </nav>
+      <div class="side-foot">
+        <div class="promo" style="background:var(--ink); color:#fff"><b>Douchette USB</b><small style="color:rgba(255,255,255,.6)">Compatible avec votre lecteur code-barres.</small></div>
+        <div class="me"><div class="av" style="background:var(--red)">FS</div><div><b>Fatou Sow</b><small><i class="ph-fill ph-seal-check"></i>Pharmacie de la Nation</small></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <label class="searchbox"><i class="ph-bold ph-magnifying-glass"></i><input placeholder="Code ordonnance, patient…"><kbd>Ctrl K</kbd></label>
+        <div class="tb-r">
+          <button class="net-pill" id="netPill"><span class="pip"></span><span id="netLbl">En ligne</span></button>
+          <button class="icon-btn"><i class="ph-duotone ph-bell"></i></button>
+        </div>
+      </div>
+      <div id="phPage"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ======================================================================
+     6. ADMINISTRATION
+     ====================================================================== -->
+<div class="view" id="view-admin" data-view="admin">
+  <div class="shell">
+    <aside class="side dark">
+      <div class="logo"><img src="assets/logo_full_light.png" alt="Fadju"></div>
+      <span class="space-tag"><i class="ph-bold ph-shield-star"></i> Administration</span>
+      <nav id="adNav" class="grouped">
+        <small class="nav-grp">Pilotage</small>
+        <button data-page="overview" class="on"><i class="ph-duotone ph-chart-line-up"></i>Vue d'ensemble</button>
+        <small class="nav-grp">Acteurs</small>
+        <button data-page="kyc"><i class="ph-duotone ph-identification-card"></i>Vérifications KYC<span class="count" data-badge="kyc"></span></button>
+        <button data-page="doctors"><i class="ph-duotone ph-stethoscope"></i>Médecins</button>
+        <button data-page="pharmacies"><i class="ph-duotone ph-storefront"></i>Officines</button>
+        <button data-page="patients"><i class="ph-duotone ph-users"></i>Patients</button>
+        <button data-page="estabs"><i class="ph-duotone ph-buildings"></i>Établissements</button>
+        <small class="nav-grp">Activité</small>
+        <button data-page="rx"><i class="ph-duotone ph-files"></i>Ordonnances</button>
+        <button data-page="disp"><i class="ph-duotone ph-package"></i>Délivrances</button>
+        <button data-page="msgs"><i class="ph-duotone ph-chat-circle-dots"></i>Notifications</button>
+        <small class="nav-grp">Conformité</small>
+        <button data-page="incidents"><i class="ph-duotone ph-siren"></i>Incidents<span class="count" data-badge="incidents"></span></button>
+        <button data-page="audit"><i class="ph-duotone ph-fingerprint"></i>Journal d'audit</button>
+        <button data-page="cdp"><i class="ph-duotone ph-scales"></i>Demandes CDP<span class="count blue" data-badge="cdp"></span></button>
+        <button data-page="drugs"><i class="ph-duotone ph-pill"></i>Référentiel</button>
+        <small class="nav-grp">Plateforme</small>
+        <button data-page="rules"><i class="ph-duotone ph-flow-arrow"></i>Règles & cycles</button>
+        <button data-page="team"><i class="ph-duotone ph-user-gear"></i>Administrateurs</button>
+        <button data-page="settings"><i class="ph-duotone ph-sliders-horizontal"></i>Paramètres</button>
+      </nav>
+      <div class="side-foot">
+        <div class="me"><div class="av" style="background:var(--green)">AK</div><div><b>Awa Kane</b><small>Super-admin</small></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="gs"><label class="searchbox"><i class="ph-bold ph-magnifying-glass"></i><input id="adSearch" placeholder="Médecin, officine, ordonnance, patient…" autocomplete="off"><kbd>Ctrl K</kbd></label><div class="gs-drop" id="adSearchRes"></div></div>
+        <div class="tb-r"><span class="chip chip-green"><span class="pip"></span>Tous les services opérationnels</span></div>
+      </div>
+      <div id="adPage"></div>
+    </main>
+  </div>
+</div>
+
+<!-- Mascotte Fadjou (gabarit SVG réutilisé partout) -->
+<template id="mascTpl">
+  <div class="masc">
+    <svg viewBox="0 0 200 250" aria-hidden="true">
+      <ellipse class="m-shadow" cx="100" cy="238" rx="46" ry="7" fill="#0F1F14" opacity=".18"/>
+      <g class="m-all">
+        <!-- jambes -->
+        <rect x="80" y="196" width="16" height="34" rx="8" fill="#1d3324"/>
+        <rect x="104" y="196" width="16" height="34" rx="8" fill="#1d3324"/>
+        <ellipse cx="86" cy="231" rx="14" ry="7" fill="#0F1F14"/>
+        <ellipse cx="114" cy="231" rx="14" ry="7" fill="#0F1F14"/>
+        <!-- bras gauche -->
+        <g class="m-arm-l">
+          <rect x="44" y="108" width="18" height="58" rx="9" fill="#fff" stroke="#DCE5D7" stroke-width="2"/>
+          <circle cx="53" cy="170" r="9" fill="#8D5A3B"/>
+        </g>
+        <!-- blouse -->
+        <path d="M60 122 Q60 100 82 98 L118 98 Q140 100 140 122 L144 200 Q144 211 133 211 L67 211 Q56 211 56 200 Z" fill="#fff" stroke="#DCE5D7" stroke-width="2"/>
+        <path d="M86 98 L100 126 L114 98 Z" fill="#3FA535"/>
+        <path d="M86 98 L97 146 M114 98 L103 146" stroke="#DCE5D7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M100 150 L100 209" stroke="#E3E9DF" stroke-width="2"/>
+        <circle cx="100" cy="172" r="2.6" fill="#C9D4C4"/><circle cx="100" cy="190" r="2.6" fill="#C9D4C4"/>
+        <!-- poche + stylo -->
+        <rect x="112" y="152" width="20" height="18" rx="4" fill="none" stroke="#DCE5D7" stroke-width="2"/>
+        <rect x="116" y="144" width="4" height="14" rx="2" fill="#E5322D"/>
+        <!-- badge triangle (clin d'œil au logo) -->
+        <path d="M74 132 L84 132 Q86 132 85 134 L80 142 Q79 144 78 142 L73 134 Q72 132 74 132 Z" fill="#3FA535"/>
+        <!-- stéthoscope -->
+        <path d="M84 100 Q76 132 92 142 Q100 147 108 142 Q124 132 116 100" stroke="#0F1F14" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M100 145 L100 152" stroke="#0F1F14" stroke-width="3"/>
+        <circle cx="100" cy="157" r="6.5" fill="#B9C4BB" stroke="#0F1F14" stroke-width="3"/>
+        <!-- bloc-notes (pose « note ») -->
+        <g class="m-clip" transform="rotate(-8 84 151)"><rect x="64" y="126" width="40" height="50" rx="5" fill="#C8A26B"/><rect x="68" y="133" width="32" height="39" rx="2" fill="#fff"/><rect x="77" y="122" width="14" height="8" rx="2.5" fill="#5D6C61"/><path d="M73 143 h20 M73 151 h22 M73 159 h15" stroke="#3FA535" stroke-width="2.6" stroke-linecap="round"/><circle cx="68" cy="170" r="8" fill="#8D5A3B"/></g>
+        <!-- bras droit (salue, tient le médicament) -->
+        <g class="m-arm-r">
+          <rect x="138" y="108" width="18" height="58" rx="9" fill="#fff" stroke="#DCE5D7" stroke-width="2"/>
+          <circle cx="147" cy="170" r="9" fill="#8D5A3B"/>
+          <g class="m-pen"><rect x="144" y="170" width="5" height="22" rx="2" fill="#E5322D"/><path d="M144 192 l2.5 5 l2.5 -5 z" fill="#0F1F14"/></g>
+          <g class="m-pill"><rect x="133" y="172" width="28" height="12" rx="6" fill="#fff" stroke="#0F1F14" stroke-width="2"/><path d="M147 172 h8 a6 6 0 0 1 0 12 h-8 z" fill="#E5322D"/></g>
+        </g>
+        <!-- tête -->
+        <g class="m-head">
+          <rect x="92" y="86" width="16" height="16" rx="4" fill="#7A4C31"/>
+          <circle cx="66" cy="64" r="7.5" fill="#7A4C31"/><circle cx="134" cy="64" r="7.5" fill="#7A4C31"/>
+          <circle cx="100" cy="62" r="34" fill="#8D5A3B"/>
+          <!-- calot vert -->
+          <path d="M65 58 Q64 24 100 23 Q136 24 135 58 Q120 47 100 47 Q80 47 65 58 Z" fill="#3FA535"/>
+          <path d="M65 58 Q80 47 100 47 Q120 47 135 58" stroke="#26721F" stroke-width="2.5" fill="none"/>
+          <rect x="97" y="29" width="6" height="14" rx="1.5" fill="#fff"/><rect x="93" y="33" width="14" height="6" rx="1.5" fill="#fff"/>
+          <!-- sourcils (triste) -->
+          <path class="m-brow" d="M81 55 L92 58 M119 55 L108 58" stroke="#3a2416" stroke-width="3" stroke-linecap="round"/>
+          <!-- yeux -->
+          <g class="m-eyes"><g class="m-pupils">
+            <ellipse cx="88" cy="66" rx="4.6" ry="5.6" fill="#0F1F14"/><ellipse cx="112" cy="66" rx="4.6" ry="5.6" fill="#0F1F14"/>
+            <circle cx="89.6" cy="64" r="1.6" fill="#fff"/><circle cx="113.6" cy="64" r="1.6" fill="#fff"/>
+          </g></g>
+          <ellipse cx="79" cy="77" rx="6" ry="3.5" fill="#E5322D" opacity=".28"/><ellipse cx="121" cy="77" rx="6" ry="3.5" fill="#E5322D" opacity=".28"/>
+          <!-- bouches -->
+          <path class="m-smile" d="M90 79 Q100 90 110 79" stroke="#0F1F14" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <ellipse class="m-talk" cx="100" cy="83" rx="6.5" ry="5.5" fill="#0F1F14"/>
+          <ellipse class="m-o" cx="100" cy="83" rx="8" ry="7" fill="#0F1F14"/>
+          <path class="m-flat" d="M92 83 Q100 80 108 83" stroke="#0F1F14" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</template>
+
+<!-- ================= DOCK DE DÉMO ================= -->
+<nav class="demo-dock" id="dock">
+  <span class="tag"><i class="ph-fill ph-presentation-chart"></i>Démo</span>
+  <button data-go="landing" class="is-active"><i class="ph-duotone ph-house-line"></i><span class="lbl">Vitrine</span><span class="kbd">1</span></button>
+  <button data-go="auth"><i class="ph-duotone ph-user-plus"></i><span class="lbl">Inscription</span><span class="kbd">2</span></button>
+  <button data-go="patient"><i class="ph-duotone ph-device-mobile"></i><span class="lbl">Patient</span><span class="kbd">3</span></button>
+  <button data-go="doctor"><i class="ph-duotone ph-stethoscope"></i><span class="lbl">Médecin</span><span class="kbd">4</span></button>
+  <button data-go="pharmacy"><i class="ph-duotone ph-storefront"></i><span class="lbl">Pharmacie</span><span class="kbd">5</span></button>
+  <button data-go="admin"><i class="ph-duotone ph-shield-star"></i><span class="lbl">Admin</span><span class="kbd">6</span></button>
+</nav>
+<button class="dock-toggle" id="dockToggle" title="Masquer le dock (touche H)"><i class="ph-bold ph-caret-down"></i></button>
+
+<div class="toasts" id="toasts"></div>
+<div class="drawer-wrap" id="drawer"><aside class="drawer" id="drawerBox"></aside></div>
+<div class="modal-wrap" id="modal"><div class="modal" id="modalBox"></div></div>
+
+<script src="assets/js/fadju.js?v=3"></script>
+</body>
+</html>

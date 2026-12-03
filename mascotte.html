@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mascotte Fadju</title>
+  <link rel="icon" type="image/png" href="assets/logo_mark.png">
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="assets/css/fadju.css">
+  <style>
+    body { background: var(--paper); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    header.top img { height: 30px; }
+    .intro { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 30px 0 60px; }
+    .intro h1 { font-size: clamp(40px, 5.4vw, 72px); font-weight: 800; letter-spacing: -.04em; line-height: .95; }
+    .intro h1 em { font-style: normal; color: var(--green); }
+    .intro p { font-size: 18px; color: var(--muted); margin-top: 16px; max-width: 520px; }
+    .names { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .names button { height: 40px; padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--line); background: #fff; font-weight: 700; font-size: 14px; }
+    .names button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .names small { width: 100%; color: var(--muted-2); font-size: 12.5px; }
+
+    /* Scène principale */
+    .stage { position: relative; height: 470px; border-radius: 36px; background: radial-gradient(circle at 50% 65%, #fff 0, var(--mint) 70%); border: 1px solid var(--line); display: grid; place-items: end center; overflow: hidden; }
+    .stage .floor { position: absolute; bottom: 0; left: 0; right: 0; height: 80px; background: linear-gradient(transparent, rgba(63,165,53,.08)); }
+    .stage .masc { width: 250px; margin-bottom: 26px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+    .controls button { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+    .controls button i { font-size: 18px; color: var(--green); }
+    .controls button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .controls button.on i { color: var(--lime); }
+    .lang { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+
+    /* ---------------- MASCOTTE ---------------- */
+    .masc { position: relative; display: inline-block; }
+    .masc svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .masc .m-all { animation: bob 2.6s ease-in-out infinite; transform-origin: 100px 230px; }
+    .masc .m-head { transform-origin: 100px 95px; transition: transform .5s var(--ease); }
+    .masc .m-eyes { transform-origin: 100px 66px; animation: blink 4.2s infinite; }
+    .masc .m-pupils { transition: transform .4s var(--ease); }
+    .masc .m-arm-r { transform-origin: 147px 114px; transform: rotate(8deg); transition: transform .5s var(--ease); }
+    .masc .m-arm-l { transform-origin: 53px 114px; transform: rotate(-8deg); transition: transform .5s var(--ease); }
+    .masc .m-talk, .masc .m-flat, .masc .m-o, .masc .m-pill, .masc .m-brow { opacity: 0; transition: opacity .2s; }
+    .masc .m-shadow { animation: shadow 2.6s ease-in-out infinite; transform-origin: 100px 238px; }
+
+    .masc.is-wave .m-arm-r { animation: wave 1.1s ease-in-out infinite; }
+    .masc.is-wave .m-head { transform: rotate(-4deg); }
+    .masc.is-talk .m-smile { animation: mouthA .36s steps(1) infinite; }
+    .masc.is-talk .m-talk { animation: mouthB .36s steps(1) infinite; }
+    .masc.is-pill .m-arm-r { transform: rotate(-118deg); }
+    .masc.is-pill .m-pill { opacity: 1; }
+    .masc.is-pill .m-pupils { transform: translate(3px, -2px); }
+    .masc.is-cheer .m-all { animation: jump .9s cubic-bezier(.3, 0, .3, 1) infinite; }
+    .masc.is-cheer .m-shadow { animation: shadowJ .9s cubic-bezier(.3, 0, .3, 1) infinite; }
+    .masc.is-cheer .m-arm-r { transform: rotate(-160deg); }
+    .masc.is-cheer .m-arm-l { transform: rotate(160deg); }
+    .masc.is-cheer .m-smile { opacity: 0; } .masc.is-cheer .m-o { opacity: 1; }
+    .masc.is-sad .m-head { transform: rotate(7deg) translateY(3px); }
+    .masc.is-sad .m-smile { opacity: 0; } .masc.is-sad .m-flat { opacity: 1; }
+    .masc.is-sad .m-brow { opacity: 1; }
+    .masc.is-sad .m-all { animation-duration: 4s; }
+    .masc.is-think .m-head { transform: rotate(-8deg); }
+    .masc.is-think .m-pupils { transform: translate(-3px, -4px); }
+    .masc.is-think .m-arm-l { transform: rotate(-145deg); }
+    .masc.is-think .m-smile { opacity: 0; } .masc.is-think .m-flat { opacity: 1; }
+    .masc.is-peek .m-all { animation: peek 3.4s var(--ease) infinite; }
+
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: .18; } 50% { transform: scaleX(.9); opacity: .12; } }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    @keyframes wave { 0%, 100% { transform: rotate(-150deg); } 50% { transform: rotate(-115deg); } }
+    @keyframes mouthA { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes mouthB { 0% { opacity: 0; } 50% { opacity: 1; } }
+    @keyframes jump { 0%, 100% { transform: translateY(0) scale(1, 1); } 15% { transform: translateY(0) scale(1.06, .92); } 45% { transform: translateY(-34px) scale(.96, 1.05); } 75% { transform: translateY(0) scale(1.05, .94); } }
+    @keyframes shadowJ { 0%, 100%, 75% { transform: scaleX(1); opacity: .18; } 45% { transform: scaleX(.6); opacity: .08; } }
+    @keyframes peek { 0%, 100% { transform: translateY(70px); } 20%, 80% { transform: translateY(0); } }
+
+    .say { position: absolute; left: 62%; top: 4%; min-width: 190px; max-width: 250px; background: #fff; border-radius: 20px 20px 20px 6px; padding: 12px 16px; font-weight: 700; font-size: 15px; line-height: 1.3; box-shadow: var(--shadow); border: 1px solid var(--line-2); transform-origin: 0 100%; animation: pop .45s var(--ease) both; }
+    .say small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+    .say.dots { min-width: 0; letter-spacing: 4px; }
+    @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+    .confetti { position: absolute; inset: 0; pointer-events: none; }
+    .confetti i { position: absolute; width: 10px; height: 14px; border-radius: 3px; top: -20px; animation: fall 1.8s linear infinite; }
+    @keyframes fall { to { transform: translateY(520px) rotate(540deg); } }
+
+    /* Propositions d'emplacement */
+    section.ideas { padding: 40px 0 80px; }
+    .ideas h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; letter-spacing: -.035em; }
+    .ideas > .wrap > p { color: var(--muted); margin-top: 8px; font-size: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+    .idea { background: #fff; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+    .idea .viz { height: 290px; position: relative; overflow: hidden; background: var(--mint-2); border-bottom: 1px solid var(--line); }
+    .idea .txt { padding: 18px 20px 22px; }
+    .idea .txt b { font-family: var(--f-display); font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .idea .txt p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .tag { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .tag.reco { background: var(--green); color: #fff; }
+    .tag.opt { background: var(--line-2); color: var(--muted); }
+
+    /* mini maquettes */
+    .mini-hero { position: absolute; inset: 0; background: var(--paper); padding: 22px; }
+    .mini-hero h4 { font-family: var(--f-display); font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: .95; max-width: 60%; }
+    .mini-hero .btn { margin-top: 14px; height: 36px; font-size: 13px; padding: 0 14px; }
+    .mini-hero .masc { position: absolute; right: 6px; bottom: -6px; width: 128px; }
+    .mini-hero .say { left: auto; right: 110px; top: auto; bottom: 150px; font-size: 13px; min-width: 150px; border-radius: 18px 18px 6px 18px; }
+    .mini-phone { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); width: 230px; height: 330px; border-radius: 34px; background: #0d1810; padding: 8px; }
+    .mini-phone .scr { height: 100%; border-radius: 27px; background: var(--paper); overflow: hidden; position: relative; padding: 34px 14px 0; }
+    .mini-phone .hi { display: flex; align-items: flex-end; gap: 6px; }
+    .mini-phone .hi .masc { width: 74px; margin-bottom: -6px; }
+    .mini-phone .hi small { display: block; color: var(--muted); font-size: 11px; }
+    .mini-phone .hi b { font-family: var(--f-display); font-size: 19px; font-weight: 800; line-height: 1.05; display: block; }
+    .mini-phone .card { margin-top: 12px; background: var(--ink); color: #fff; border-radius: 18px; padding: 12px; font-size: 12px; }
+    .mini-phone .card b { display: block; font-size: 14px; margin-bottom: 2px; }
+    .notif-m { position: absolute; left: 16px; right: 16px; top: 34px; background: #fff; border-radius: 22px; padding: 12px; display: flex; gap: 10px; align-items: center; box-shadow: var(--shadow); animation: slideD 3.4s var(--ease) infinite; }
+    .notif-m .masc { width: 62px; flex-shrink: 0; }
+    .notif-m b { font-size: 14px; display: block; }
+    .notif-m small { color: var(--muted); font-size: 12.5px; }
+    .notif-m .ok { margin-left: auto; height: 34px; padding: 0 12px; border-radius: 11px; background: var(--green); color: #fff; font-weight: 800; font-size: 12.5px; flex-shrink: 0; }
+    @keyframes slideD { 0% { transform: translateY(-140%); } 12%, 88% { transform: none; } 100% { transform: translateY(-140%); } }
+    .moments { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; padding: 0 8px 16px; text-align: center; }
+    .moments .masc { width: 88px; }
+    .moments small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+    .wa { position: absolute; inset: 0; background: #E7DED3; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .wa-top { display: flex; align-items: center; gap: 10px; background: #1F5E3A; color: #fff; margin: -16px -16px 6px; padding: 10px 14px; }
+    .wa-top .av { width: 38px; height: 38px; border-radius: 50%; background: var(--mint); overflow: hidden; display: grid; place-items: end center; }
+    .wa-top .av .masc { width: 46px; margin-bottom: -18px; }
+    .wa-top small { display: block; font-size: 11px; opacity: .7; }
+    .wa .msg { background: #fff; border-radius: 4px 14px 14px 14px; padding: 9px 11px; font-size: 13px; max-width: 86%; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+    .wa .sticker { width: 108px; align-self: flex-start; }
+    .onb { position: absolute; inset: 0; background: var(--ink); color: #fff; padding: 20px; }
+    .onb .steps { display: flex; gap: 6px; margin-bottom: 18px; }
+    .onb .steps span { flex: 1; height: 5px; border-radius: 5px; background: rgba(255,255,255,.15); }
+    .onb .steps span.on { background: var(--lime); }
+    .onb h5 { font-family: var(--f-display); font-size: 22px; font-weight: 800; max-width: 62%; line-height: 1.05; }
+    .onb .masc { position: absolute; right: 10px; bottom: -4px; width: 120px; }
+    .onb .say { left: 18px; top: auto; bottom: 34px; color: var(--ink); font-size: 13px; }
+    .pro { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; background: repeating-linear-gradient(45deg, #fff 0 14px, var(--mint-2) 14px 28px); }
+    .pro i { font-size: 46px; color: var(--muted-2); }
+    .pro b { display: block; font-family: var(--f-display); font-size: 20px; margin-top: 6px; }
+    .pro small { color: var(--muted); font-size: 13px; }
+
+    .reco-box { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .reco-box div { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 18px; }
+    .reco-box i { font-size: 26px; color: var(--green); }
+    .reco-box b { display: block; margin-top: 8px; font-size: 15px; }
+    .reco-box small { color: var(--muted); font-size: 13.5px; }
+
+    @media (max-width: 980px) { .intro, .grid, .reco-box { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .masc *, .notif-m, .confetti i { animation: none !important; } }
+  </style>
+</head>
+<body>
+
+<!-- Personnage dessiné en SVG (original, aux couleurs de Fadju) -->
+<template id="mascTpl">
+  <div class="masc">
+    <svg viewBox="0 0 200 250" aria-hidden="true">
+      <ellipse class="m-shadow" cx="100" cy="238" rx="46" ry="7" fill="#0F1F14" opacity=".18"/>
+      <g class="m-all">
+        <!-- jambes -->
+        <rect x="80" y="196" width="16" height="34" rx="8" fill="#1d3324"/>
+        <rect x="104" y="196" width="16" height="34" rx="8" fill="#1d3324"/>
+        <ellipse cx="86" cy="231" rx="14" ry="7" fill="#0F1F14"/>
+        <ellipse cx="114" cy="231" rx="14" ry="7" fill="#0F1F14"/>
+        <!-- bras gauche -->
+        <g class="m-arm-l">
+          <rect x="44" y="108" width="18" height="58" rx="9" fill="#fff" stroke="#DCE5D7" stroke-width="2"/>
+          <circle cx="53" cy="170" r="9" fill="#8D5A3B"/>
+        </g>
+        <!-- blouse -->
+        <path d="M60 122 Q60 100 82 98 L118 98 Q140 100 140 122 L144 200 Q144 211 133 211 L67 211 Q56 211 56 200 Z" fill="#fff" stroke="#DCE5D7" stroke-width="2"/>
+        <path d="M86 98 L100 126 L114 98 Z" fill="#3FA535"/>
+        <path d="M86 98 L97 146 M114 98 L103 146" stroke="#DCE5D7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M100 150 L100 209" stroke="#E3E9DF" stroke-width="2"/>
+        <circle cx="100" cy="172" r="2.6" fill="#C9D4C4"/><circle cx="100" cy="190" r="2.6" fill="#C9D4C4"/>
+        <!-- poche + stylo -->
+        <rect x="112" y="152" width="20" height="18" rx="4" fill="none" stroke="#DCE5D7" stroke-width="2"/>
+        <rect x="116" y="144" width="4" height="14" rx="2" fill="#E5322D"/>
+        <!-- badge triangle (clin d'œil au logo) -->
+        <path d="M74 132 L84 132 Q86 132 85 134 L80 142 Q79 144 78 142 L73 134 Q72 132 74 132 Z" fill="#3FA535"/>
+        <!-- stéthoscope -->
+        <path d="M84 100 Q76 132 92 142 Q100 147 108 142 Q124 132 116 100" stroke="#0F1F14" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M100 145 L100 152" stroke="#0F1F14" stroke-width="3"/>
+        <circle cx="100" cy="157" r="6.5" fill="#B9C4BB" stroke="#0F1F14" stroke-width="3"/>
+        <!-- bras droit (salue, tient le médicament) -->
+        <g class="m-arm-r">
+          <rect x="138" y="108" width="18" height="58" rx="9" fill="#fff" stroke="#DCE5D7" stroke-width="2"/>
+          <circle cx="147" cy="170" r="9" fill="#8D5A3B"/>
+          <g class="m-pill"><rect x="133" y="172" width="28" height="12" rx="6" fill="#fff" stroke="#0F1F14" stroke-width="2"/><path d="M147 172 h8 a6 6 0 0 1 0 12 h-8 z" fill="#E5322D"/></g>
+        </g>
+        <!-- tête -->
+        <g class="m-head">
+          <rect x="92" y="86" width="16" height="16" rx="4" fill="#7A4C31"/>
+          <circle cx="66" cy="64" r="7.5" fill="#7A4C31"/><circle cx="134" cy="64" r="7.5" fill="#7A4C31"/>
+          <circle cx="100" cy="62" r="34" fill="#8D5A3B"/>
+          <!-- calot vert -->
+          <path d="M65 58 Q64 24 100 23 Q136 24 135 58 Q120 47 100 47 Q80 47 65 58 Z" fill="#3FA535"/>
+          <path d="M65 58 Q80 47 100 47 Q120 47 135 58" stroke="#26721F" stroke-width="2.5" fill="none"/>
+          <rect x="97" y="29" width="6" height="14" rx="1.5" fill="#fff"/><rect x="93" y="33" width="14" height="6" rx="1.5" fill="#fff"/>
+          <!-- sourcils (triste) -->
+          <path class="m-brow" d="M81 55 L92 58 M119 55 L108 58" stroke="#3a2416" stroke-width="3" stroke-linecap="round"/>
+          <!-- yeux -->
+          <g class="m-eyes"><g class="m-pupils">
+            <ellipse cx="88" cy="66" rx="4.6" ry="5.6" fill="#0F1F14"/><ellipse cx="112" cy="66" rx="4.6" ry="5.6" fill="#0F1F14"/>
+            <circle cx="89.6" cy="64" r="1.6" fill="#fff"/><circle cx="113.6" cy="64" r="1.6" fill="#fff"/>
+          </g></g>
+          <ellipse cx="79" cy="77" rx="6" ry="3.5" fill="#E5322D" opacity=".28"/><ellipse cx="121" cy="77" rx="6" ry="3.5" fill="#E5322D" opacity=".28"/>
+          <!-- bouches -->
+          <path class="m-smile" d="M90 79 Q100 90 110 79" stroke="#0F1F14" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <ellipse class="m-talk" cx="100" cy="83" rx="6.5" ry="5.5" fill="#0F1F14"/>
+          <ellipse class="m-o" cx="100" cy="83" rx="8" ry="7" fill="#0F1F14"/>
+          <path class="m-flat" d="M92 83 Q100 80 108 83" stroke="#0F1F14" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+</template>
+
+<div class="wrap">
+  <header class="top"><img src="assets/logo_full_dark.png" alt="Fadju"><span class="chip chip-green"><span class="pip"></span>Proposition · mascotte</span></header>
+
+  <div class="intro">
+    <div>
+      <span class="eyebrow">Le compagnon du patient</span>
+      <h1>Voici <em id="nm">Fadjou</em>.<br>Il dit bonjour, rappelle les prises et fête la guérison.</h1>
+      <p>Un petit docteur dessiné aux couleurs de Fadju : calot vert, blouse, stéthoscope et le triangle du logo sur la poitrine. Il ne parle qu'aux patients.</p>
+      <div class="names">
+        <small>Idées de nom (cliquez pour essayer) :</small>
+        <button class="on" data-name="Fadjou">Fadjou</button>
+        <button data-name="Dr Jàmm">Dr Jàmm <span style="font-weight:500;color:var(--muted)">· « la paix »</span></button>
+        <button data-name="Doktoor Fa">Doktoor Fa</button>
+      </div>
+    </div>
+    <div>
+      <div class="stage" id="stage"><div class="floor"></div><div class="confetti" id="confetti"></div></div>
+      <div class="controls" id="controls">
+        <button class="on" data-st="wave"><i class="ph-duotone ph-hand-waving"></i>Dire bonjour</button>
+        <button data-st="pill"><i class="ph-duotone ph-pill"></i>Rappel de prise</button>
+        <button data-st="cheer"><i class="ph-duotone ph-confetti"></i>Traitement fini</button>
+        <button data-st="think"><i class="ph-duotone ph-magnifying-glass"></i>Recherche</button>
+        <button data-st="sad"><i class="ph-duotone ph-wifi-slash"></i>Hors-ligne</button>
+      </div>
+      <div class="lang filter-tabs" id="lang"><button class="on" data-l="fr">Français</button><button data-l="wo">Wolof</button></div>
+    </div>
+  </div>
+</div>
+
+<section class="ideas">
+  <div class="wrap">
+    <span class="eyebrow">Où le mettre ?</span>
+    <h2>6 emplacements possibles</h2>
+    <p>Les deux premiers sont ceux que je recommande pour commencer.</p>
+    <div class="grid">
+      <div class="idea">
+        <div class="viz"><div class="mini-phone"><div class="scr">
+          <div class="hi"><div class="slot" data-st="wave talk"></div><div><small>Lundi 9 novembre</small><b>Nanga def,<br>Aïssatou ?</b></div></div>
+          <div class="card"><b>Angine bactérienne</b>2 boîtes sur 4 retirées</div>
+          <div class="card" style="background:var(--mint);color:var(--ink)"><b>08:00 · Azithromycine</b>1 comprimé</div>
+        </div></div></div>
+        <div class="txt"><b>App patient · accueil <span class="tag reco">Recommandé</span></b><p>Il salue le patient par son prénom à chaque ouverture, en français ou en wolof selon la langue choisie, puis se range dans un coin.</p></div>
+      </div>
+      <div class="idea">
+        <div class="viz" style="background:linear-gradient(160deg,#2a3a2e,#0d1810)"><div class="notif-m"><div class="slot" data-st="pill"></div><div><b>C'est l'heure !</b><small>Coartem · 2 comprimés pour Moussa</small></div><button class="ok">Pris</button></div></div>
+        <div class="txt"><b>Rappels de prise <span class="tag reco">Recommandé</span></b><p>Il présente le médicament à prendre. Le patient touche « Pris » et Fadjou le félicite. C'est là qu'il est le plus utile.</p></div>
+      </div>
+      <div class="idea">
+        <div class="viz"><div class="mini-hero"><span class="eyebrow">Fadju</span><h4>Votre ordonnance, jamais perdue.</h4><button class="btn btn-primary">Créer mon compte</button><div class="say">Salut ! Je m'occupe de ton ordonnance.</div><div class="slot" data-st="wave"></div></div></div>
+        <div class="txt"><b>Site vitrine <span class="tag opt">Option</span></b><p>Il salue les visiteurs à côté du titre, comme un guide. Il attire l'œil mais prend de la place face au téléphone animé.</p></div>
+      </div>
+      <div class="idea">
+        <div class="viz"><div class="moments"><div><div class="slot" data-st="cheer"></div><small>Traitement terminé</small></div><div><div class="slot" data-st="think"></div><small>Liste vide</small></div><div><div class="slot" data-st="sad"></div><small>Pas de réseau</small></div></div></div>
+        <div class="txt"><b>Moments clés <span class="tag opt">Option</span></b><p>Il fête un traitement terminé, montre qu'il cherche quand la liste est vide, et réconforte quand il n'y a pas de réseau (« Pas d'inquiétude, ton QR marche quand même »).</p></div>
+      </div>
+      <div class="idea">
+        <div class="viz"><div class="onb"><div class="steps"><span class="on"></span><span class="on"></span><span></span><span></span></div><h5>Ajoutez vos enfants à votre compte</h5><div class="say">Un seul numéro pour toute la famille !</div><div class="slot" data-st="wave"></div></div></div>
+        <div class="txt"><b>Inscription guidée <span class="tag opt">Option</span></b><p>Il accompagne les 4 étapes de l'inscription. Très utile pour les personnes peu habituées aux applications.</p></div>
+      </div>
+      <div class="idea">
+        <div class="viz"><div class="wa"><div class="wa-top"><div class="av"><div class="slot" data-st=""></div></div><div><b style="font-size:14px">Fadju</b><small>Compte professionnel</small></div></div><div class="msg">Bonjour Aïssatou, Dr Diallo vous a envoyé une ordonnance.<br><span style="color:var(--blue)">fadju.sn/o/78K2</span></div><div class="sticker slot" data-st="wave"></div></div></div>
+        <div class="txt"><b>WhatsApp & SMS <span class="tag opt">Option</span></b><p>Sa tête sert de photo de profil Fadju sur WhatsApp, avec un sticker pour les bonnes nouvelles. On le reconnaît même sans ouvrir l'app.</p></div>
+      </div>
+    </div>
+
+    <div class="reco-box">
+      <div><i class="ph-duotone ph-prohibit"></i><b>Jamais chez les professionnels</b><small>Médecin, pharmacien et admin gardent une interface sobre et sérieuse.</small></div>
+      <div><i class="ph-duotone ph-toggle-right"></i><b>Désactivable</b><small>Un interrupteur « Afficher Fadjou » dans le profil, pour ceux qui préfèrent une interface simple.</small></div>
+      <div><i class="ph-duotone ph-feather"></i><b>Léger</b><small>Dessiné en code (quelques Ko), pas de vidéo : il s'affiche même avec une petite connexion et s'immobilise si le téléphone demande moins d'animations.</small></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const tpl = document.getElementById('mascTpl');
+  const make = cls => { const m = tpl.content.firstElementChild.cloneNode(true); (cls || '').split(' ').filter(Boolean).forEach(c => m.classList.add('is-' + c)); return m; };
+  document.querySelectorAll('.slot').forEach(s => s.replaceWith(Object.assign(make(s.dataset.st), { className: make(s.dataset.st).className + ' ' + s.className.replace('slot', '').trim() })));
+
+  const LINES = {
+    fr: { wave: ['Bonjour Aïssatou !', 'Je suis {n}, je veille sur vos ordonnances.'], pill: ["C'est l'heure !", 'Azithromycine · 1 comprimé avec un verre d\'eau.'], cheer: ['Bravo, traitement terminé !', 'Prenez soin de vous.'], think: ['…', ''], sad: ['Pas de réseau ?', 'Pas d\'inquiétude : votre QR marche quand même.'] },
+    wo: { wave: ['Nanga def, Aïssatou !', 'Maa ngi tudd {n}, maa ngi topp sa ordonnance yi.'], pill: ['Waxtu wi jot na !', 'Azithromycine · benn comprimé ak ndox.'], cheer: ['Baax na, paj mi jeex na !', 'Na nga wér ci jàmm.'], think: ['…', ''], sad: ['Réseau amul ?', 'Bul jaaxle : sa QR dina dox.'] },
+  };
+  let name = 'Fadjou', lang = 'fr', state = 'wave';
+  const stage = document.getElementById('stage');
+  const big = make('wave talk'); stage.appendChild(big);
+  let bubble;
+  function play(st) {
+    state = st;
+    big.className = 'masc is-' + st + (st === 'wave' || st === 'pill' || st === 'cheer' || st === 'sad' ? ' is-talk' : '');
+    bubble?.remove();
+    const [t, s] = LINES[lang][st];
+    bubble = document.createElement('div'); bubble.className = 'say' + (st === 'think' ? ' dots' : '');
+    bubble.innerHTML = t + (s ? `<small>${s.replace('{n}', name)}</small>` : '');
+    big.appendChild(bubble);
+    clearTimeout(play.t); play.t = setTimeout(() => big.classList.remove('is-talk'), 2200);
+    const c = document.getElementById('confetti'); c.innerHTML = '';
+    if (st === 'cheer') for (let i = 0; i < 26; i++) { const e = document.createElement('i'); e.style.left = Math.random() * 100 + '%'; e.style.background = ['#3FA535', '#7AC943', '#E5322D', '#E89B0C', '#0F1F14'][i % 5]; e.style.animationDelay = Math.random() * 1.8 + 's'; c.appendChild(e); }
+    document.querySelectorAll('#controls button').forEach(b => b.classList.toggle('on', b.dataset.st === st));
+  }
+  document.getElementById('controls').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if (b) play(b.dataset.st); });
+  document.getElementById('lang').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; lang = b.dataset.l; document.querySelectorAll('#lang button').forEach(x => x.classList.toggle('on', x === b)); play(state); });
+  document.querySelector('.names').addEventListener('click', e => { const b = e.target.closest('[data-name]'); if (!b) return; name = b.dataset.name; document.getElementById('nm').textContent = name; document.querySelectorAll('[data-name]').forEach(x => x.classList.toggle('on', x === b)); play(state); });
+  play('wave');
+})();
+</script>
+</body>
+</html>
